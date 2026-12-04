@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Список для чтения — Практическая работа 4</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Список для чтения</h1>
+
+    <!-- Форма добавления записи -->
+    <form class="add-form" id="add-form" autocomplete="off">
+      <label for="title-input" class="visually-hidden">Название книги</label>
+      <input
+        type="text"
+        id="title-input"
+        name="title"
+        placeholder="Название книги или статьи…"
+        maxlength="120"
+      >
+      <button type="submit" class="btn btn--primary">Добавить</button>
+    </form>
+
+    <!-- Сообщение об ошибке ввода -->
+    <p class="hint hint--error" id="input-error" role="alert" hidden></p>
+
+    <!-- Фильтры -->
+    <div class="filters" role="group" aria-label="Фильтр записей">
+      <button type="button" class="filter-btn" data-filter="all">Все</button>
+      <button type="button" class="filter-btn" data-filter="unread">К прочтению</button>
+      <button type="button" class="filter-btn" data-filter="read">Прочитано</button>
+    </div>
+
+    <!-- Предупреждение о повреждённых/недоступных данных -->
+    <p class="hint hint--warning" id="storage-warning" role="alert" hidden></p>
+
+    <!-- Список записей -->
+    <ul class="list" id="list"></ul>
+
+    <!-- Сообщение о пустом списке -->
+    <p class="empty" id="empty-message" hidden></p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
